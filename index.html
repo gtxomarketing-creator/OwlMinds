@@ -435,8 +435,8 @@ fbq('track', 'PageView');
 // Set this to your form endpoint (Google Apps Script web app, Make/Zapier webhook, CRM form URL...).
 // It receives a POST with a JSON body. Leave empty to preview the form without saving.
 var ENDPOINT = "https://script.google.com/macros/s/AKfycbx5UCfe-E9fKbfbGQgNllhaBw7hIgZCvGAlmsOJTUugz6UqWcNNRpPm28waZfBnUdEjVA/exec";
-// Page opened after a successful booking (must sit next to this file).
-var THANK_YOU_URL = "/thank-you";
+// Page opened after a successful booking: the thank-you/ folder next to this file.
+var THANK_YOU_URL = "thank-you/";
 // Longest time (milliseconds) the parent waits on "Sending..." before the Thank You page opens.
 var FAST_MS = 1000;
 
@@ -468,7 +468,7 @@ var FAST_MS = 1000;
     return {payload:payload};
   }
   // After a successful booking, open the separate Thank You page.
-  // isLead=true marks a real booking so thank-you.html fires the Meta "Lead" event once.
+  // isLead=true marks a real booking so thank-you/index.html fires the Meta "Lead" event once.
   function done(isLead){
     try{ if(isLead) sessionStorage.setItem('owl_lead','1'); }catch(x){}
     window.location.href=THANK_YOU_URL;

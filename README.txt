@@ -1,7 +1,7 @@
 OwlMinds landing page
 ---------------------
 index.html                   the landing page (open this)
-thank-you.html               page shown after a successful booking
+thank-you/index.html         page shown after a successful booking (opens at /thank-you/)
 favicon.ico                  browser tab icon (keep at top level)
 images/                      all page images and the tab icon
 downloads/OwlMinds_Curriculum.pdf   file saved by the "Download Curriculum" button
