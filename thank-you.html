@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Thank You | OwlMinds</title>
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="images/favicon.png?v=2">
+<link rel="apple-touch-icon" href="images/favicon.png?v=2">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Baloo 2',system-ui,sans-serif;color:#1A1A1A;background:#FFF6E9}
+a{color:#7F00FF}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.cta{transition:transform .15s ease,box-shadow .15s ease}
+.cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(127,0,255,.35)}
+@media (prefers-reduced-motion:reduce){.cta{transition:none}}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:36px}
+@media(max-width:640px){
+.logo-img{height:44px!important}
+.card{padding:36px 20px!important;border-radius:24px!important}
+.btns a{width:100%;justify-content:center;box-sizing:border-box}
+}
+</style>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '776315175344086');
+fbq('track', 'PageView');
+// Count a Lead only when the visitor arrived here by submitting the booking form,
+// not when someone opens or refreshes this page directly.
+try{
+  if(sessionStorage.getItem('owl_lead')==='1'){
+    fbq('track','Lead');
+    sessionStorage.removeItem('owl_lead');
+  }
+}catch(e){}
+</script>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=776315175344086&ev=PageView&noscript=1" alt=""></noscript>
+
+<!-- TOP BAR -->
+<div class="wrap" style="display:flex;align-items:center;justify-content:space-between;padding-top:20px;padding-bottom:8px;gap:16px">
+<a href="index.html" aria-label="OwlMinds, Creators For Life" style="display:block;line-height:0"><img class="logo-img" src="images/logo-purple.png" alt="OwlMinds, Creators For Life" style="height:56px;width:auto;display:block"></a>
+</div>
+
+<!-- THANK YOU -->
+<main class="wrap" style="padding-top:32px;padding-bottom:72px">
+<div class="card" style="max-width:880px;margin:0 auto;background:#fff;border-radius:36px;padding:56px 48px;text-align:center;box-shadow:0 24px 60px rgba(127,0,255,.12)">
+<div style="width:84px;height:84px;border-radius:50%;background:#80C4E9;margin:0 auto 20px;display:flex;align-items:center;justify-content:center" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#7F00FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></div>
+<h1 style="margin:0;font-size:clamp(34px,5vw,56px);line-height:1.08;font-weight:800;letter-spacing:-1px;color:#7F00FF">Thank You</h1>
+<h2 style="margin:10px 0 0;font-size:clamp(24px,3.4vw,36px);line-height:1.15;font-weight:700;color:#1A1A1A">Your Child's Journey Starts Here!</h2>
+<p style="margin:20px auto 0;max-width:620px;font-size:18px;line-height:1.6;color:#4b5563">To know more call on <a href="tel:+919002690052" style="font-weight:600;white-space:nowrap">+91 9002690052</a> or reach us at <a href="mailto:support@owlminds.com" style="font-weight:600">support@owlminds.com</a></p>
+
+<div class="btns">
+<a class="cta" href="index.html" style="display:inline-flex;align-items:center;background:#7F00FF;color:#fff;text-decoration:none;font-weight:600;font-size:18px;padding:14px 32px;border-radius:24px">Back to Home</a>
+</div>
+</div>
+</main>
+
+<!-- FOOTER -->
+<div style="border-top:1px solid #80C4E9">
+<div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:28px;padding-bottom:28px;font-size:14px;color:#757575">
+<div>Copyright © Owlminds Private Limited. All rights reserved.</div>
+<div style="display:flex;flex-wrap:wrap;gap:4px 24px"><a href="https://www.owlminds.com/terms-and-conditions" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a><a href="https://www.owlminds.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a></div>
+</div>
+</div>
+
+</body>
+</html>
