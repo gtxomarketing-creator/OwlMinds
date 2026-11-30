@@ -40,10 +40,11 @@ input[type=date].field::-webkit-calendar-picker-indicator:hover{background-color
 }
 .field:focus{outline:none;border-color:#7F00FF;box-shadow:0 0 0 4px rgba(127,0,255,.14);background-color:#fff}
 /* Booking card */
-.book-card{position:relative;overflow:hidden;background:linear-gradient(150deg,#9327FF 0%,#7F00FF 45%,#6400CF 100%);border-radius:32px;padding:28px;box-shadow:0 24px 60px rgba(127,0,255,.30)}
+.book-card{display:flex;flex-direction:column;position:relative;overflow:hidden;background:linear-gradient(150deg,#9327FF 0%,#7F00FF 45%,#6400CF 100%);border-radius:32px;padding:28px;box-shadow:0 24px 60px rgba(127,0,255,.30)}
 .book-rings{position:absolute;right:-80px;top:-80px;width:240px;height:240px;pointer-events:none}
 .book-head{position:relative}
-.book-inner{position:relative;background:#fff;border-radius:24px;padding:22px;margin-top:18px;box-shadow:0 12px 30px rgba(40,0,90,.22)}
+#formView{flex:1;display:flex;flex-direction:column}
+.book-inner{flex:1;display:flex;flex-direction:column;justify-content:center;position:relative;background:#fff;border-radius:24px;padding:22px;margin-top:18px;box-shadow:0 12px 30px rgba(40,0,90,.22)}
 .fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 .fgrid .full{grid-column:1 / -1}
 .lbl{display:block;font-size:13px;font-weight:600;color:#3B3355;margin:0 0 5px}
@@ -64,10 +65,11 @@ input[type=date].field::-webkit-calendar-picker-indicator:hover{background-color
 .cta{transition:transform .15s ease,box-shadow .15s ease}
 .cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(127,0,255,.35);color:#fff}
 .wrap{max-width:1240px;margin:0 auto;padding:0 24px;box-sizing:border-box}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px 40px;align-items:center}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px 40px;align-items:stretch}
 /* Photo keeps its real shape (1080x1010), so nothing is cropped */
-.h-wrap{position:relative;border-radius:32px;overflow:hidden;background:#0b0820;aspect-ratio:1080/1010;box-shadow:0 24px 60px rgba(26,26,26,.18)}
-.h-img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;object-fit:cover;object-position:68% center}
+/* Photo and form are always the same height: the photo sets the height, the form card stretches to match */
+.h-wrap{position:relative;border-radius:32px;overflow:hidden;background:#0b0820;box-shadow:0 24px 60px rgba(26,26,26,.18)}
+.h-img{display:block;width:100%;height:100%;object-fit:cover;object-position:60% center}
 .h-cap{position:absolute;left:20px;right:20px;bottom:14px;margin:0;color:#fff;font-size:13px;font-weight:700;line-height:1.3;text-shadow:0 1px 6px rgba(0,0,0,.7)}
 .one-line{white-space:nowrap}
 .nsec{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(128,196,233,.42),rgba(128,196,233,.18));border-radius:36px;padding:56px 40px;box-sizing:border-box}
@@ -102,6 +104,9 @@ input[type=date].field::-webkit-calendar-picker-indicator:hover{background-color
 details>summary{list-style:none;cursor:pointer}
 details>summary::-webkit-details-marker{display:none}
 details[open] .plus{transform:rotate(45deg)}
+/* Smaller laptops: give the photo more room and tighten the form so the photo is barely trimmed */
+@media(min-width:1001px) and (max-width:1199px){.hero-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}.book-card{padding:22px}.book-inner{padding:18px;margin-top:14px}.fgrid{gap:12px}.lbl{font-size:12.5px}.book-btn{margin-top:14px}}
+@media(min-width:1001px) and (max-width:1099px){.hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
 @media(max-width:1000px){
 .hero-grid{grid-template-columns:minmax(0,1fr)}
 .h-wrap{order:2;min-height:0}
@@ -216,7 +221,7 @@ fbq('track', 'PageView');
 <div class="fi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg>
 <select id="gr" name="grade" class="field" required>
 <option value="">Select grade</option>
-<option>Kindergarten</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option><option>Homeschool</option>
+<option>Kindergarten</option><option>Homeschool</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option>
 </select></div>
 </div>
 <div>
