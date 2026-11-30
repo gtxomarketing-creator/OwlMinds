@@ -16,35 +16,60 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;font-family:'Baloo 2',system-ui,sans-serif;color:#1A1A1A;background:#FFF6E9}
 button,input,select,textarea{font-family:'Baloo 2',system-ui,sans-serif}
 a{color:#7F00FF}a:hover{color:#7F00FF}
-.field{width:100%;box-sizing:border-box;height:48px;border:1.5px solid #d1d5db;border-radius:14px;padding:0 16px;font-family:inherit;font-size:16px;color:#1A1A1A;background:#fff}
+.field{width:100%;box-sizing:border-box;height:46px;border:1.5px solid #E6DDF7;border-radius:14px;padding:0 14px;font-family:inherit;font-size:16px;color:#1A1A1A;background-color:#FAF7FF;transition:border-color .15s ease,box-shadow .15s ease,background-color .15s ease}
+.field::placeholder{color:#9ca3af}
+.field:hover{border-color:#CDB8F2}
+select.field{-webkit-appearance:none;appearance:none;cursor:pointer;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%237F00FF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+select.field:invalid{color:#9ca3af}
+select.field option{color:#1A1A1A}
 input[type=date].field{display:block;width:100%;max-width:100%;min-width:0;-webkit-appearance:none;appearance:none;text-align:left;line-height:normal;padding-top:0;padding-bottom:0}
 input[type=date].field::-webkit-date-and-time-value{text-align:left;min-height:1.4em;margin:0}
 input[type=date].field::-webkit-calendar-picker-indicator{opacity:1;cursor:pointer;padding:6px;margin-right:-6px;border-radius:50%;transition:background-color .15s ease}
 input[type=date].field::-webkit-calendar-picker-indicator:hover{background-color:rgba(127,0,255,.14)}
 /* Date field: phones show an empty box until a date is picked, so add our own placeholder + calendar icon on touch screens.
    Computers keep the browser's own dd-mm-yyyy and calendar button. */
-.date-wrap{position:relative}
-.date-ph,.date-ic{display:none}
+.date-ph{display:none}
 @media (pointer:coarse){
-.date-wrap input[type=date].field{padding-right:46px}
 .date-wrap input[type=date].field::-webkit-calendar-picker-indicator{opacity:0}
-.date-wrap.empty .date-ph{display:block;position:absolute;left:17px;top:50%;transform:translateY(-50%);font-size:16px;color:#9ca3af;pointer-events:none}
-.date-ic{display:block;position:absolute;right:16px;top:50%;transform:translateY(-50%);pointer-events:none}
+.date-wrap.empty .date-ph{display:block;position:absolute;left:43px;top:50%;transform:translateY(-50%);font-size:16px;color:#9ca3af;pointer-events:none}
 /* Never show two placeholders: hide the browser's own dd-mm-yyyy while ours is showing */
 .date-wrap.empty input[type=date].field::-webkit-datetime-edit{color:transparent}
 /* While the field is focused (typing/picking), show the browser's own text and hide ours */
 .date-wrap.empty input[type=date].field:focus::-webkit-datetime-edit{color:inherit}
 .date-wrap.empty input[type=date].field:focus ~ .date-ph{display:none}
 }
-.field:focus{outline:2px solid #7F00FF;outline-offset:1px;border-color:#7F00FF}
+.field:focus{outline:none;border-color:#7F00FF;box-shadow:0 0 0 4px rgba(127,0,255,.14);background-color:#fff}
+/* Booking card */
+.book-card{position:relative;overflow:hidden;background:linear-gradient(150deg,#9327FF 0%,#7F00FF 45%,#6400CF 100%);border-radius:32px;padding:28px;box-shadow:0 24px 60px rgba(127,0,255,.30)}
+.book-rings{position:absolute;right:-80px;top:-80px;width:240px;height:240px;pointer-events:none}
+.book-head{position:relative}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:13px;font-weight:600;line-height:1;padding:7px 12px;border-radius:999px}
+.chip svg{width:13px;height:13px;fill:none;stroke:#FFB98F;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.book-inner{position:relative;background:#fff;border-radius:24px;padding:22px;margin-top:18px;box-shadow:0 12px 30px rgba(40,0,90,.22)}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.fgrid .full{grid-column:1 / -1}
+.lbl{display:block;font-size:13px;font-weight:600;color:#3B3355;margin:0 0 5px}
+.fi{position:relative}
+.fi>.ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;fill:none;stroke:#A58BD6;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;transition:stroke .15s ease}
+.fi:focus-within>.ic{stroke:#7F00FF}
+.fi>.field{padding-left:42px}
+.book-btn{margin-top:18px;width:100%;min-height:54px;border:0;border-radius:18px;background:linear-gradient(135deg,#9327FF,#7F00FF 55%,#6400CF);color:#fff;font-family:inherit;font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;box-shadow:0 10px 22px rgba(127,0,255,.32)}
+.book-btn svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s ease}
+.book-btn:hover svg{transform:translateX(3px)}
+.book-btn:disabled svg{display:none}
+.fnote{margin:12px 0 0;font-size:13px;line-height:1.4;color:#6b7280;text-align:center}
+.fnote svg{display:inline-block;vertical-align:-2px;margin-right:5px;width:14px;height:14px;fill:none;stroke:#16A34A;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:560px){.fgrid{grid-template-columns:minmax(0,1fr)}#cc{width:100px!important}.chips{gap:6px}.chip{font-size:12px;padding:6px 9px;gap:4px}.chip svg{width:11px;height:11px}}
 .cta:disabled{opacity:.7;cursor:progress;transform:none;box-shadow:none}
 #book{scroll-margin-top:16px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cta{transition:none}}
 .cta{transition:transform .15s ease,box-shadow .15s ease}
 .cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(127,0,255,.35);color:#fff}
 .wrap{max-width:1240px;margin:0 auto;padding:0 24px;box-sizing:border-box}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 48px;align-items:stretch}
-.h-wrap{position:relative;border-radius:32px;overflow:hidden;background:#0b0820;min-height:420px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px 40px;align-items:center}
+/* Photo keeps its real shape (1080x1010), so nothing is cropped */
+.h-wrap{position:relative;border-radius:32px;overflow:hidden;background:#0b0820;aspect-ratio:1080/1010;box-shadow:0 24px 60px rgba(26,26,26,.18)}
 .h-img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;object-fit:cover;object-position:68% center}
 .h-cap{position:absolute;left:20px;right:20px;bottom:14px;margin:0;color:#fff;font-size:13px;font-weight:700;line-height:1.3;text-shadow:0 1px 6px rgba(0,0,0,.7)}
 .one-line{white-space:nowrap}
@@ -151,25 +176,35 @@ fbq('track', 'PageView');
 <div class="hero-grid" style="position:relative">
 <div class="h-wrap"><img class="h-img" src="images/pitch-nocap.jpg" alt="A young boy pitches his idea to a panel of four judges on a stage under a Kidpreneur sign"><p class="h-cap">*For educational purposes only. Parents must enroll on behalf of their children</p></div>
 <!-- BOOKING CARD -->
-<div id="book" class="book-card" style="background:#7F00FF;border-radius:32px;padding:32px 28px 28px;box-shadow:0 24px 60px rgba(127,0,255,.28)">
-<h2 style="margin:0 0 6px;color:#fff;font-size:30px;line-height:1.15;font-weight:700">Book a Free Trial Class</h2>
-<p style="margin:0 0 20px;color:#FFF6E9;font-size:15px">Pick a day and we'll confirm your slot.</p>
-<div id="formView" style="">
-<form class="book-inner" id="bookForm" novalidate style="background:#fff;border-radius:24px;padding:22px">
+<div id="book" class="book-card">
+<svg class="book-rings" viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="110" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="18"/><circle cx="120" cy="120" r="72" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="18"/><circle cx="120" cy="120" r="34" fill="#fff" fill-opacity=".08"/></svg>
+<div class="book-head">
+<div class="chips">
+<span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>100% Free</span>
+<span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Live 1:1</span>
+<span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>60 Minutes</span>
+</div>
+<h2 style="margin:0 0 4px;color:#fff;font-size:30px;line-height:1.15;font-weight:700">Book a Free Trial Class</h2>
+<p style="margin:0;color:#F3E8FF;font-size:15px">Pick a day and we'll confirm your slot.</p>
+</div>
+<div id="formView">
+<form class="book-inner" id="bookForm" novalidate>
 <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-<div style="display:flex;flex-direction:column;gap:14px">
+<div class="fgrid">
 <div>
-<label for="pn" style="display:block;font-size:14px;font-weight:600;margin-bottom:6px">Parent name</label>
-<input id="pn" name="parentName" class="field" type="text" autocomplete="name" placeholder="Your full name" required minlength="2">
+<label class="lbl" for="pn">Parent name</label>
+<div class="fi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+<input id="pn" name="parentName" class="field" type="text" autocomplete="name" placeholder="Your full name" required minlength="2"></div>
 </div>
 <div>
-<label for="em" style="display:block;font-size:14px;font-weight:600;margin-bottom:6px">Email</label>
-<input id="em" name="email" class="field" type="email" autocomplete="email" placeholder="you@example.com" required>
+<label class="lbl" for="em">Email</label>
+<div class="fi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+<input id="em" name="email" class="field" type="email" autocomplete="email" placeholder="you@example.com" required></div>
 </div>
-<div>
-<label for="cc" style="display:block;font-size:14px;font-weight:600;margin-bottom:6px">WhatsApp / phone number</label>
+<div class="full">
+<label class="lbl" for="ph">WhatsApp / phone number</label>
 <div style="display:flex;gap:8px">
-<select id="cc" name="countryCode" required class="field" aria-label="Country code" style="width:132px;flex:none;padding:0 10px">
+<select id="cc" name="countryCode" required class="field" aria-label="Country code" style="width:124px;flex:none">
 <option value="+91">IN +91</option>
 <option value="+61">AU +61</option>
 <option value="+64">NZ +64</option>
@@ -180,31 +215,32 @@ fbq('track', 'PageView');
 <option value="+1-CA">CA +1</option>
 <option value="+44">UK +44</option>
 </select>
-<input id="ph" name="phone" class="field" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Phone number" required style="min-width:0">
+<div class="fi" style="flex:1;min-width:0"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+<input id="ph" name="phone" class="field" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Phone number" required></div>
 </div>
 </div>
 <div>
-<label for="gr" style="display:block;font-size:14px;font-weight:600;margin-bottom:6px">Child's grade</label>
+<label class="lbl" for="gr">Child's grade</label>
+<div class="fi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg>
 <select id="gr" name="grade" class="field" required>
 <option value="">Select grade</option>
 <option>Kindergarten</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option><option>Homeschool</option>
-</select>
+</select></div>
 </div>
 <div>
-<label for="dt" style="display:block;font-size:14px;font-weight:600;margin-bottom:6px">Select Free Trial Class Date</label>
-<div class="date-wrap empty" id="dtWrap">
-<input id="dt" name="preferredDate" class="field" type="date" required style="min-height:48px">
+<label class="lbl" for="dt">Select Free Trial Class Date</label>
+<div class="fi date-wrap empty" id="dtWrap"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+<input id="dt" name="preferredDate" class="field" type="date" required>
 <span class="date-ph" aria-hidden="true">dd-mm-yyyy</span>
-<svg class="date-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7F00FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
 </div>
 </div>
 </div>
 <div id="formErr" style="display:none">
 <p role="alert" style="margin:16px 0 0;padding:12px 14px;border-radius:12px;background:#fff1f2;border:1.5px solid #be123c;color:#9f1239;font-size:14px;font-weight:600;line-height:1.4"><span id="errText"></span></p>
 </div>
-<button type="submit" id="submitBtn" class="cta" style="margin-top:20px;width:100%;min-height:56px;border:0;border-radius:24px;background:#7F00FF;color:#fff;font-family:inherit;font-size:19px;font-weight:600;cursor:pointer">Book a Free Trial Class</button>
-<p style="margin:12px 0 0;font-size:13px;color:#757575;text-align:center">No payment needed. We'll only use your details to schedule the class.</p>
-<p style="margin:8px 0 0;font-size:13px;font-weight:600;color:#1A1A1A;text-align:center">Parents must register on behalf of their children.</p>
+<button type="submit" id="submitBtn" class="cta book-btn"><span class="btn-label">Book a Free Trial Class</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<p class="fnote"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>No payment needed. We'll only use your details to schedule the class.</p>
+<p style="margin:6px 0 0;font-size:13px;font-weight:600;color:#1A1A1A;text-align:center">Parents must register on behalf of their children.</p>
 </form>
 </div>
 </div>
@@ -442,7 +478,7 @@ var FAST_MS = 1000;
 
 (function(){
   var LIMITS={'+91':[10,10],'+61':[9,9],'+64':[8,10],'+971':[9,9],'+974':[8,8],'+973':[8,8],'+1-US':[10,10],'+1-CA':[10,10],'+44':[10,10]};
-  var form=document.getElementById('bookForm'), btn=document.getElementById('submitBtn');
+  var form=document.getElementById('bookForm'), btn=document.getElementById('submitBtn'), btnLabel=btn.querySelector('.btn-label');
   var errBox=document.getElementById('formErr'), errText=document.getElementById('errText');
   var sending=false;
   function z(n){return (n<10?'0':'')+n}
@@ -486,7 +522,7 @@ var FAST_MS = 1000;
       resetBtn();
     }
     if(navigator.onLine===false){fail();return}
-    sending=true; btn.disabled=true; btn.textContent='Sending...';
+    sending=true; btn.disabled=true; btnLabel.textContent='Sending...';
     // Google Apps Script often takes 3-4s to answer. The booking reaches Google straight away,
     // so don't make the parent wait: open the Thank You page after at most FAST_MS.
     // keepalive lets the browser finish sending the request even after the page changes.
@@ -497,7 +533,7 @@ var FAST_MS = 1000;
       .then(function(r){if(!r.ok)throw new Error('bad status');if(!finished){finished=true;clearTimeout(timer);done(true)}})
       .catch(function(){if(!finished){finished=true;clearTimeout(timer);fail()}});
   });
-  function resetBtn(){sending=false;btn.disabled=false;btn.textContent='Book a Free Trial Class'}
+  function resetBtn(){sending=false;btn.disabled=false;btnLabel.textContent='Book a Free Trial Class'}
   // If the parent comes back with the browser's Back button, the page can be restored
   // exactly as it was left (button stuck on "Sending..."). Reset it so they can book again.
   window.addEventListener('pageshow',function(ev){if(ev.persisted)resetBtn()});
