@@ -48,13 +48,22 @@ input[type=date].field::-webkit-calendar-picker-indicator:hover{background-color
 .fgrid .full{grid-column:1 / -1}
 .lbl{display:block;font-size:13px;font-weight:600;color:#3B3355;margin:0 0 5px}
 .fi{position:relative}
-.fi>.ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;fill:none;stroke:#A58BD6;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;transition:stroke .15s ease}
+.fi>.ic{position:absolute;z-index:1;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;fill:none;stroke:#A58BD6;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;transition:stroke .15s ease}
 .fi:focus-within>.ic{stroke:#7F00FF}
 .fi>.field{padding-left:42px}
 .book-btn{margin-top:18px;width:100%;min-height:54px;border:0;border-radius:18px;background:linear-gradient(135deg,#9327FF,#7F00FF 55%,#6400CF);color:#fff;font-family:inherit;font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;box-shadow:0 10px 22px rgba(127,0,255,.32)}
 .book-btn svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s ease}
 .book-btn:hover svg{transform:translateX(3px)}
 .book-btn:disabled svg{display:none}
+/* Field errors: red border + message under the field */
+.field.invalid{border-color:#DC2626;background-color:#FFF7F7}
+.field.invalid:focus{border-color:#DC2626;box-shadow:0 0 0 4px rgba(220,38,38,.15)}
+.fi:has(.invalid)>.ic{stroke:#DC2626}
+.ferr{display:none;margin:5px 2px 0;font-size:12.5px;font-weight:600;line-height:1.35;color:#B91C1C}
+.ferr.show{display:block}
+@keyframes owl-shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.field.shake{animation:owl-shake .35s ease}
+@media (prefers-reduced-motion:reduce){.field.shake{animation:none}}
 .fnote{margin:12px 0 0;font-size:13px;line-height:1.4;color:#6b7280;text-align:center}
 .fnote svg{display:inline-block;vertical-align:-2px;margin-right:5px;width:14px;height:14px;fill:none;stroke:#16A34A;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:560px){.fgrid{grid-template-columns:minmax(0,1fr)}#cc{width:100px!important}}
@@ -190,12 +199,14 @@ fbq('track', 'PageView');
 <div>
 <label class="lbl" for="pn">Parent name</label>
 <div class="fi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
-<input id="pn" name="parentName" class="field" type="text" autocomplete="name" placeholder="Your full name" required minlength="2"></div>
+<input id="pn" aria-describedby="err-pn" name="parentName" class="field" type="text" autocomplete="name" placeholder="Your full name" required minlength="2"></div>
+<p class="ferr" id="err-pn"></p>
 </div>
 <div>
 <label class="lbl" for="em">Email</label>
 <div class="fi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-<input id="em" name="email" class="field" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+<input id="em" aria-describedby="err-em" name="email" class="field" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+<p class="ferr" id="err-em"></p>
 </div>
 <div class="full">
 <label class="lbl" for="ph">WhatsApp / phone number</label>
@@ -212,23 +223,26 @@ fbq('track', 'PageView');
 <option value="+44">UK +44</option>
 </select>
 <div class="fi" style="flex:1;min-width:0"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
-<input id="ph" name="phone" class="field" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Phone number" required></div>
+<input id="ph" aria-describedby="err-ph" name="phone" class="field" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Phone number" required></div>
 </div>
+<p class="ferr" id="err-ph"></p>
 </div>
 <div>
 <label class="lbl" for="gr">Child's grade</label>
 <div class="fi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg>
-<select id="gr" name="grade" class="field" required>
+<select id="gr" aria-describedby="err-gr" name="grade" class="field" required>
 <option value="">Select grade</option>
 <option>Kindergarten</option><option>Homeschool</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option>
 </select></div>
+<p class="ferr" id="err-gr"></p>
 </div>
 <div>
 <label class="lbl" for="dt">Select Free Trial Class Date</label>
 <div class="fi date-wrap empty" id="dtWrap"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-<input id="dt" name="preferredDate" class="field" type="date" required>
+<input id="dt" aria-describedby="err-dt" name="preferredDate" class="field" type="date" required>
 <span class="date-ph" aria-hidden="true">dd-mm-yyyy</span>
 </div>
+<p class="ferr" id="err-dt"></p>
 </div>
 </div>
 <div id="formErr" style="display:none">
@@ -487,14 +501,55 @@ var FAST_MS = 1000;
   ['input','change','blur'].forEach(function(ev){dt.addEventListener(ev,syncDate)});
   syncDate();
   function showError(m){errText.textContent=m; errBox.style.display=m?'block':'none'}
+  // Per-field errors: red border + message under the field, then jump to the first one.
+  var FIELD_IDS=['pn','em','ph','gr','dt'];
+  function setFieldError(id,msg){
+    var el=document.getElementById(id), box=document.getElementById('err-'+id);
+    el.classList.toggle('invalid',!!msg);
+    if(msg) el.setAttribute('aria-invalid','true'); else el.removeAttribute('aria-invalid');
+    box.textContent=msg||''; box.classList.toggle('show',!!msg);
+  }
+  function clearFieldErrors(){FIELD_IDS.forEach(function(id){setFieldError(id,'')})}
+  function showFieldErrors(errors){
+    errors.forEach(function(er){
+      setFieldError(er.id,er.msg);
+      var el=document.getElementById(er.id);
+      el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
+    });
+    var first=document.getElementById(errors[0].id);
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Scroll the first problem field to the middle of the screen, then place the cursor in it.
+    try{first.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})}catch(x){first.scrollIntoView()}
+    try{first.focus({preventScroll:true})}catch(x){first.focus()}
+  }
+  // As soon as the parent fixes a field, remove its red error.
+  FIELD_IDS.forEach(function(id){
+    var el=document.getElementById(id);
+    ['input','change'].forEach(function(ev){el.addEventListener(ev,function(){
+      if(el.classList.contains('invalid')) setFieldError(id,'');
+    })});
+    el.addEventListener('animationend',function(){el.classList.remove('shake')});
+  });
+  // Changing the country code can make the phone number valid or invalid, so clear its error too.
+  document.getElementById('cc').addEventListener('change',function(){setFieldError('ph','')});
+  // Checks every field and returns a list of {id, msg} for the ones that need fixing (in form order).
   function validate(v){
-    var name=(v.parentName||'').trim(); if(name.length<2) return {error:'Please enter the parent name.'};
-    var email=(v.email||'').trim(); if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return {error:'Please enter a valid email address.'};
+    var errors=[];
+    var name=(v.parentName||'').trim();
+    if(!name) errors.push({id:'pn',msg:'Please enter the parent name.'});
+    else if(name.length<2) errors.push({id:'pn',msg:'Please enter the full name.'});
+    var email=(v.email||'').trim();
+    if(!email) errors.push({id:'em',msg:'Please enter your email address.'});
+    else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) errors.push({id:'em',msg:'Please enter a valid email address, like name@example.com.'});
     var cc=v.countryCode||'+91', lim=LIMITS[cc]||[6,14];
     var national=(v.phone||'').replace(/\D/g,'').replace(/^0+/,'');
-    if(national.length<lim[0]||national.length>lim[1]) return {error:'Please enter a valid phone number for the selected country.'};
-    if(!v.grade) return {error:"Please select your child's grade."};
-    if(!v.preferredDate||v.preferredDate<fmt(t)) return {error:'Please pick a date from tomorrow onwards.'};
+    if(!national) errors.push({id:'ph',msg:'Please enter your WhatsApp / phone number.'});
+    else if(national.length<lim[0]||national.length>lim[1]) errors.push({id:'ph',msg:'Please enter a valid '+(lim[0]===lim[1]?lim[0]:lim[0]+'–'+lim[1])+'-digit number for the selected country.'});
+    if(!v.grade) errors.push({id:'gr',msg:"Please select your child's grade."});
+    if(!v.preferredDate) errors.push({id:'dt',msg:'Please select a date.'});
+    else if(v.preferredDate<fmt(t)) errors.push({id:'dt',msg:'Please pick a date from tomorrow onwards.'});
+    else if(v.preferredDate>fmt(mx)) errors.push({id:'dt',msg:'Please pick a date within the next 90 days.'});
+    if(errors.length) return {errors:errors};
     var dial=cc.split('-')[0], payload={parentName:name,email:email,phone:dial+national,countryCode:dial,phoneNational:national,grade:v.grade,preferredDate:v.preferredDate,pageUrl:location.href,submittedAt:new Date().toISOString()};
     try{var q=new URLSearchParams(location.search);['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid'].forEach(function(k){if(q.get(k))payload[k]=q.get(k)})}catch(e){}
     return {payload:payload};
@@ -510,8 +565,8 @@ var FAST_MS = 1000;
     var g=function(n){return form.elements[n]?form.elements[n].value:''};
     if(g('website')){done(false);return} // bot filled the hidden field: show Thank You, save nothing
     var out=validate({parentName:g('parentName'),email:g('email'),countryCode:g('countryCode'),phone:g('phone'),grade:g('grade'),preferredDate:g('preferredDate')});
-    if(out.error){showError(out.error);return}
-    showError('');
+    showError(''); clearFieldErrors();
+    if(out.errors){showFieldErrors(out.errors);return}
     if(!ENDPOINT){done(false);return}
     function fail(){
       showError('We could not save your booking. Please check your connection and try again.');
