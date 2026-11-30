@@ -437,6 +437,8 @@ fbq('track', 'PageView');
 var ENDPOINT = "https://script.google.com/macros/s/AKfycbx5UCfe-E9fKbfbGQgNllhaBw7hIgZCvGAlmsOJTUugz6UqWcNNRpPm28waZfBnUdEjVA/exec";
 // Page opened after a successful booking (must sit next to this file).
 var THANK_YOU_URL = "/thank-you";
+// Longest time (milliseconds) the parent waits on "Sending..." before the Thank You page opens.
+var FAST_MS = 1000;
 
 (function(){
   var LIMITS={'+91':[10,10],'+61':[9,9],'+64':[8,10],'+971':[9,9],'+974':[8,8],'+973':[8,8],'+1-US':[10,10],'+1-CA':[10,10],'+44':[10,10]};
@@ -479,14 +481,26 @@ var THANK_YOU_URL = "/thank-you";
     if(out.error){showError(out.error);return}
     showError('');
     if(!ENDPOINT){done(false);return}
+    function fail(){
+      showError('We could not save your booking. Please check your connection and try again.');
+      resetBtn();
+    }
+    if(navigator.onLine===false){fail();return}
     sending=true; btn.disabled=true; btn.textContent='Sending...';
-    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(out.payload)})
-      .then(function(r){if(!r.ok)throw new Error('bad status');done(true)})
-      .catch(function(){
-        showError('We could not save your booking. Please check your connection and try again.');
-        sending=false;btn.disabled=false;btn.textContent='Book a Free Trial Class';
-      });
+    // Google Apps Script often takes 3-4s to answer. The booking reaches Google straight away,
+    // so don't make the parent wait: open the Thank You page after at most FAST_MS.
+    // keepalive lets the browser finish sending the request even after the page changes.
+    // Quick failures (no internet, blocked request) still arrive in time to show the error.
+    var finished=false;
+    var timer=setTimeout(function(){if(!finished){finished=true;done(true)}},FAST_MS);
+    fetch(ENDPOINT,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(out.payload)})
+      .then(function(r){if(!r.ok)throw new Error('bad status');if(!finished){finished=true;clearTimeout(timer);done(true)}})
+      .catch(function(){if(!finished){finished=true;clearTimeout(timer);fail()}});
   });
+  function resetBtn(){sending=false;btn.disabled=false;btn.textContent='Book a Free Trial Class'}
+  // If the parent comes back with the browser's Back button, the page can be restored
+  // exactly as it was left (button stuck on "Sending..."). Reset it so they can book again.
+  window.addEventListener('pageshow',function(ev){if(ev.persisted)resetBtn()});
 })();
 
 (function(){
